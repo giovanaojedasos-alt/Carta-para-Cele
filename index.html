@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f0e8">
+<title>Para Celeste, mi color favorito</title>
+<style>
+:root{--cream:#f7f0e8;--paper:#fffaf5;--rose:#c98f91;--rose-dark:#98696d;--ink:#574744;--muted:#927d77;--line:#eadbd2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+main{width:min(100% - 32px,760px);margin:auto}
+header{min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 0}
+.kicker{font:11px/1.5 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-dark)}
+h1{font-weight:400;font-size:clamp(42px,9vw,76px);line-height:1.04;margin:18px 0;color:#76595a}
+.subtitle{font-style:italic;color:var(--muted);font-size:18px}
+.flower{font-size:25px;color:var(--rose);margin:24px 0}
+button{border:1px solid #d8b8b5;background:transparent;color:var(--rose-dark);padding:13px 22px;border-radius:999px;font:12px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;transition:.2s}
+button:hover{background:#f0e2dd;transform:translateY(-1px)}
+.envelope-wrap{margin:28px auto 0;width:min(290px,85vw);cursor:pointer}
+.envelope{height:178px;position:relative;background:#e8c9c3;border-radius:5px;box-shadow:0 14px 35px #76595a18;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49.5%,#d9b4b0 50%) left/50% 100% no-repeat,linear-gradient(220deg,transparent 49.5%,#d9b4b0 50%) right/50% 100% no-repeat}
+.envelope:after{content:"";position:absolute;left:0;right:0;top:0;margin:auto;width:0;height:0;border-left:145px solid transparent;border-right:145px solid transparent;border-top:105px solid #f0d8d1;transform-origin:top;transition:transform .65s;z-index:2}
+.seal{position:absolute;z-index:3;left:50%;top:58%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#b77e83;color:white;font-size:19px}
+.envelope.open:after{transform:rotateX(180deg)}
+.hint{font:12px Arial,sans-serif;color:var(--muted);margin-top:16px}
+section{padding:64px 0}
+.section-title{text-align:center;font-size:30px;font-weight:400;color:#76595a;margin:0 0 12px}
+.intro{text-align:center;color:var(--muted);font-style:italic;margin:0 auto 30px;max-width:470px;line-height:1.7}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo{margin:0;background:var(--paper);padding:9px 9px 18px;box-shadow:0 8px 28px #6e514414;transform:rotate(-1deg)}
+.photo:nth-child(2){transform:rotate(1deg);margin-top:28px}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.photo figcaption{text-align:center;color:var(--muted);font-style:italic;font-size:13px;padding-top:12px}
+.letter-card{background:var(--paper);padding:clamp(25px,6vw,55px);border:1px solid var(--line);box-shadow:0 16px 45px #6e514410;line-height:1.9;font-size:17px}
+.letter-card .salutation{color:#98696d;font-size:19px}
+.letter-card p{margin:0 0 19px}
+.signature{text-align:right;font-style:italic;color:#98696d;margin-top:28px!important}
+.invite{text-align:center;background:#f0e3dc;border-radius:8px;padding:42px 22px}
+.invite h2{font-size:30px;font-weight:400;color:#76595a;margin:0 0 12px}
+.invite p{color:#806d67;line-height:1.7}
+.response{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+#answer{min-height:28px;margin-top:20px;color:#98696d;font-style:italic}
+footer{text-align:center;padding:35px 0 55px;color:#a28c85;font-size:13px;font-style:italic}
+.hidden{display:none}
+@media(max-width:520px){.gallery{gap:9px}.photo{padding:6px 6px 14px}.photo figcaption{font-size:11px}.letter-card{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <div class="kicker">Una pequeña sorpresa para ti</div>
+  <h1>Mi color<br>favorito.</h1>
+  <p class="subtitle">Una historia que todavía estamos escribiendo.</p>
+  <div class="flower">✿</div>
+  <p style="color:var(--muted);font-size:14px">Celeste, hay algo que quiero compartir contigo.</p>
+  <div class="envelope-wrap" id="openLetter" role="button" tabindex="0" aria-label="Abrir la carta">
+   <div class="envelope" id="envelope"><div class="seal">♡</div></div>
+   <div class="hint">TOCA EL SOBRE PARA ABRIR TU CARTA</div>
+  </div>
+ </div>
+</header>
+
+<section id="memories">
+ <h2 class="section-title">Un pedacito de nosotras</h2>
+ <p class="intro">Dos recuerdos, entre tantos que todavía nos quedan por vivir.</p>
+ <div class="gallery">
+  <figure class="photo"><img src="assets/recuerdo-1.jpg" alt="Gio y Celeste juntas junto a un árbol de Navidad"><figcaption>Contigo, mis días tienen otro color.</figcaption></figure>
+  <figure class="photo"><img src="assets/recuerdo-2.jpg" alt="Gio y Celeste abrazadas con flores"><figcaption>Mi lugar favorito sigue siendo a tu lado.</figcaption></figure>
+ </div>
+</section>
+
+<section id="letter">
+ <h2 class="section-title">Con mucho más que amor</h2>
+ <p class="intro">Unas palabras de Gio para Cele.</p>
+ <article class="letter-card">
+  <p class="salutation">Para Celeste, mi amada esposa y mi color favorito.</p>
+  <p>Entiendo que estos últimos días han sido bastante pesados para ambas, hemos estado discutiendo algunas veces hasta por el mínimo detalle, la verdad no me gusta estar así, pero cada vez que quiero acercarme, siento que termino echando a perder las cosas.</p>
+  <p>Quiero proponerte algo esta noche, espero que puedas llegar temprano a casa para poder tener una cita, (tal vez no saliendo porque los taxis son unos abusivos y no pueden cobrar normal en diciembre) me gustaría hablar de ambas, con música de fondo, como ese día en mi casa, solo velitas, tú y yo (y el calor abrasador que por unos minutos no nos importó con tal de fusionarnos entre nosotras una vez más).</p>
+  <p>Espero que te agrade la idea de poder desvelarte aunque sea un ratito conmigo, ojalá tenga final feliz, no lo sé, propongo poder empezar el cuento que tenemos pendiente para ganar la inicial de la casa... O, lo que gustes, yo solo quiero pasar tiempo con mi novia y verte feliz.</p>
+  <p>Espero tu confirmación,</p>
+  <p class="signature">Con mucho más que amor.<br>Gio.</p>
+ </article>
+</section>
+
+<section>
+ <div class="invite">
+  <div class="kicker">Una pregunta importante</div>
+  <h2>¿Tenemos una cita pendiente?</h2>
+  <p>Solo tú y yo, un ratito para conversar, reírnos y seguir escribiendo nuestro cuento.</p>
+  <div class="response">
+   <button onclick="reply('¡Sí! Quiero nuestra cita. ❤️')">Sí, quiero ❤️</button>
+   <button onclick="reply('Quiero estar contigo. Elijamos juntas nuestro momento. 🌷')">Elijamos juntas 🌷</button>
+  </div>
+  <div id="answer" aria-live="polite"></div>
+ </div>
+</section>
+<footer>Hecho con amor, para mi color favorito. · Gio ♡</footer>
+</main>
+<script>
+const wrap=document.getElementById('openLetter');
+function openIt(){
+ document.getElementById('envelope').classList.add('open');
+ document.getElementById('memories').scrollIntoView({behavior:'smooth'});
+}
+wrap.addEventListener('click',openIt);
+wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openIt();}});
+function reply(message){document.getElementById('answer').textContent=message;}
+</script>
+</body>
+</html>
